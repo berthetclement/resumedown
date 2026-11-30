@@ -22,7 +22,7 @@ def heading_marker(level: object) -> str | None:
     return HEADING_MARKERS.get(level)
 
 
-SECTION_TITLE_LEVEL = 2  # `##` — see the heading table in CLAUDE.md
+SECTION_TITLE_LEVEL = 2  # `##` — see the heading table in .claude/rules/conventions.md
 ENTRY_HEADING_LEVEL = 3  # `###` — opens an .entry box
 
 # CSS class set on the <div> wrapping each entry (see render/entries.py)

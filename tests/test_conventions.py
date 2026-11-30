@@ -24,7 +24,7 @@ def test_join_blocks_keeps_a_list_block_tight() -> None:
     assert join_blocks(["2022", bullets]) == "2022\n\n- Led the R package chain.\n- Released to CRAN."
 
 
-# heading_marker: the four levels of CLAUDE.md, nothing else
+# heading_marker: the four levels of .claude/rules/conventions.md, nothing else
 @pytest.mark.parametrize(
     ("level", "expected"),
     [(1, "#"), (2, "##"), (3, "###"), (4, "####")],

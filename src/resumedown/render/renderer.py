@@ -98,7 +98,7 @@ def render_resume(md_path: str | Path) -> Path:
     template = _env.get_template("resume.html.j2")
 
     # the built-in stylesheet first, then the frontmatter's, so a user theme wins;
-    # frontmatter cannot add scripts (CLAUDE.md "Frontmatter")
+    # frontmatter cannot add scripts (.claude/rules/conventions.md "Frontmatter")
     css = [PATH_CSS_BUILTIN] + _asset_list(frontmatter.get(CSS_KEY))
 
     final_html = template.render(

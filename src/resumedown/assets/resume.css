@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Experiment pass 2 — see claude_private/layout-plan.md
+   Experiment pass 2
 
    Changes from pass 1, each answering one visual defect:
    - entries are a GRID, not absolutely positioned paragraphs. Absolute
@@ -197,7 +197,7 @@ img { max-width: 100%; }
 
 /* --------------------------------------------------------------------------
    #main — the header block. Its ### produces an .entry too (intentional, see
-   CLAUDE.md "Entry boxes"), so every timeline rule below must be undone here.
+   conventions.md "Entry boxes"), so every timeline rule below must be undone here.
    -------------------------------------------------------------------------- */
 
 #main h1 {
@@ -273,7 +273,7 @@ img { max-width: 100%; }
 }
 
 /* Explicit placement. Document order is h3, h4, location, start, end, ul
-   (the order CLAUDE.md "Entry field order" pins). Metadata is counted from the
+   (the order conventions.md "Entry field order" pins). Metadata is counted from the
    <h4> with `+`, never with p:nth-of-type from the start of the entry: that
    form cannot tell a metadata line from prose. An entry with no <h4>
    (TitledEntry, main) has no metadata, and its <p> fall back to the prose rule
@@ -342,7 +342,7 @@ img { max-width: 100%; }
 }
 
 /* a 4th paragraph after the <h4> is a plain-string description
-   (CLAUDE.md: str | list[str]) */
+   (conventions.md: str | list[str]) */
 .entry > h4 + p + p + p + p {
   grid-column: 2;
   grid-row: 3;
