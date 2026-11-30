@@ -14,7 +14,7 @@ from resumedown.models.resume_model import Resume
 
 These tests check *structure*, not prose: which heading level a field becomes, what
 wraps a section, in which order an entry's lines appear. The contract is the one in
-CLAUDE.md "Conventions" — the stylesheet addresses these elements by level and by
+.claude/rules/conventions.md — the stylesheet addresses these elements by level and by
 position, so a silent change here breaks the CSS with nothing else failing.
 
 The library ships a single resume shape (`DEFAULT_RESUME`), so these tests describe
@@ -131,7 +131,7 @@ def test_heading_hint_drives_the_level(default_resume: Resume, default_markdown_
 # BriefEntry declares no heading hint — its sections must stay entry-free
 def test_brief_entry_sections_emit_no_entry_heading(default_markdown_resume_content: str) -> None:
     """Add a `MarkdownH3` field to `BriefEntry` and contact/skills become entries,
-    styled by position like a job. See CLAUDE.md "Entry models".
+    styled by position like a job. See .claude/rules/conventions.md "Entry models".
     """
     for section_name in ("contact", "skills"):
         section = _section_lines(default_markdown_resume_content, section_name)

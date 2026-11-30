@@ -46,7 +46,7 @@ right-aligned and grey — styled as a subtitle or a location it is not.
 `.entry > p:nth-of-type(n)` counts every `<p>` in the entry, so it cannot tell a
 metadata line from prose. The subtitle is an `<h4>` (`####`) and the lines after it
 are addressed with adjacent siblings: `.entry > h4 + p` (location), `+ p + p`
-(start date), and so on — the table in CLAUDE.md "Entry field order" is the mapping.
+(start date), and so on — the table in .claude/rules/conventions.md "Entry field order" is the mapping.
 An entry with no `<h4>` has no metadata, so its `<p>` match nothing and stay prose.
 Keep `>` on the anchor (`.entry > h4`): the chain then stays among the entry's direct
 children, and a `<p>` inside a loose list item (`<li><p>…</p></li>`) cannot enter it.
