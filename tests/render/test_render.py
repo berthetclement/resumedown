@@ -104,9 +104,9 @@ def test_render_with_frontmatter_links_custom_assets_ordered(tmp_path: Path) -> 
     html = output_path.read_text(encoding="utf-8")
     assert html.count("<link") == 3
     list_links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', html)
-    assert list_links[0] == "resumedown_files/resume.css"
-    assert list_links[1] == "my-theme.css"
-    assert list_links[2] == "resumedown_files/fontawesome/css/all.min.css"
+    assert list_links[0] == "resumedown_files/fontawesome/css/all.min.css"
+    assert list_links[1] == "resumedown_files/resume.css"
+    assert list_links[2] == "my-theme.css"
 
 
 def test_render_includes_yaml_with_str_values(tmp_path: Path) -> None:

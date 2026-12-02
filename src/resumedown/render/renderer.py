@@ -98,16 +98,16 @@ def render_resume(md_path: str | Path) -> Path:
 
     template = _env.get_template("resume.html.j2")
 
-    # the built-in stylesheet first, then the frontmatter's, so a user theme wins;
-    # frontmatter cannot add scripts (.claude/rules/conventions.md "Frontmatter")
-    css = [PATH_CSS_BUILTIN] + _asset_list(frontmatter.get(CSS_KEY))
-
-    # use fontawesome css
-    fontawesome_css = [PATH_FONT_AWESOME_CSS_BUILTIN]
+    # Loading CSS in the right order is important:
+    # Font Awesome css first (could be overridden by the built-in stylesheet and by user theme)
+    # the built-in stylesheet (can be overridden by user theme)
+    # then the frontmatter's, so a user theme wins;
+    # user's frontmatter adds CSS only, no JS (conventions.md "Frontmatter")
+    css = [PATH_FONT_AWESOME_CSS_BUILTIN, PATH_CSS_BUILTIN] + _asset_list(frontmatter.get(CSS_KEY))
 
     final_html = template.render(
         **{
-            CSS_KEY: css + fontawesome_css,
+            CSS_KEY: css,
             JS_KEY: [PATH_JS_BUILTIN],
             CONTENT_KEY: body_html,
         }

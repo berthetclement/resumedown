@@ -176,10 +176,11 @@ Paris, France
   - `path` exists, even empty: `FileExistsError` before writing anything.
   - No `force`: a customised `theme.css` is never touched. Start over = delete by hand.
   - The page never points into the installed package.
-- Load order, fixed by the renderer:
-  1. `resumedown_files/resume.css`, always first (the layout)
-  2. frontmatter `css` entries, in order (a user theme overrides the layout)
-  3. `resumedown_files/paged.polyfill.min.js`, the only script, last in `<body>`
+- Load order, fixed by the renderer. Each stylesheet can override the ones before it:
+  1. `resumedown_files/fontawesome/css/all.min.css` (third-party icons)
+  2. `resumedown_files/resume.css` (the layout: can restyle icons)
+  3. frontmatter `css` entries, in order (a user theme overrides everything above)
+  4. `resumedown_files/paged.polyfill.min.js`, the only script, last in `<body>`
 
 ## CSS and layout choices
 
