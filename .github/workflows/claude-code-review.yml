@@ -37,16 +37,26 @@ jobs:
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
+            The PR branch is checked out in the working directory.
 
-            Note: The PR branch is already checked out in the current working directory.
+            Review against the "Code review" section of CLAUDE.md.
 
-            Review this pull request against the "Code review" section of CLAUDE.md.
+            Where:
+            - Every finding: inline comment on its line
+              (mcp__github_inline_comment__create_inline_comment).
+            - New files: same, every line is in the diff.
+            - File not in the PR (doc, rule, CLAUDE.md requirement): on the changed
+              line that causes it.
+            - No summary, no verdict: the maintainer writes those.
+            - Nothing found: one `gh pr comment`, "No issues found."
 
-            Post the review with `gh pr comment`; use inline comments for
-            line-specific points. If nothing is worth raising, post one short
-            comment saying so. Never finish without posting.
+            How:
+            - 1 or 2 lines, key words first.
+            - What is wrong + the fix. Nothing else.
+            - No headings, no praise, no restating the code, no alternatives.
+            - Example: "Unused import `os`. Remove it."
 
           claude_args: |
             --model claude-sonnet-5-5
-            --max-turns 20
+            --max-turns 30
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
