@@ -71,9 +71,10 @@ def test_render_without_frontmatter_links_internal_assets(tmp_path: Path) -> Non
 
     # then
     html = output_path.read_text(encoding="utf-8")
-    assert html.count("<link") == 1
+    assert html.count("<link") == 2
     assert html.count("<script") == 1
     assert '<link rel="stylesheet" href="resumedown_files/resume.css">' in html
+    assert '<link rel="stylesheet" href="resumedown_files/fontawesome/css/all.min.css">' in html
     assert '<script src="resumedown_files/paged.polyfill.min.js"></script>' in html
 
 
@@ -101,10 +102,11 @@ def test_render_with_frontmatter_links_custom_assets_ordered(tmp_path: Path) -> 
 
     # then
     html = output_path.read_text(encoding="utf-8")
-    assert html.count("<link") == 2
+    assert html.count("<link") == 3
     list_links = re.findall(r'<link rel="stylesheet" href="([^"]+)">', html)
     assert list_links[0] == "resumedown_files/resume.css"
     assert list_links[1] == "my-theme.css"
+    assert list_links[2] == "resumedown_files/fontawesome/css/all.min.css"
 
 
 def test_render_includes_yaml_with_str_values(tmp_path: Path) -> None:

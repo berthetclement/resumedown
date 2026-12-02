@@ -78,29 +78,44 @@ help(init_resume)
 
 ## Customize your resume
 
-The goal is creating your own resume from the template (the markdown file). We will see we can also customize the css. All files needed are provided inside a folder. Then you will find inside another folder for external resources (`css` and `js`).
+The goal is creating your own resume from the template (the markdown file). We will see we can also customize the css. All files needed are provided inside a folder. Then you will find inside another folder for external resources (`css`, `js` and `fontawesome`).
 
 Let's see these steps below.
 
 `init_resume()` creates this folder:
 
 ```
-resume/
-├── resume.md                  # your resume: edit this file
-└── resumedown_files/
-    ├── resume.css             # layout
-    ├── theme.css              # colours and fonts, yours to edit
-    ├── photo.svg              # placeholder photo: replace it with yours
-    └── paged.polyfill.min.js  # pagination
+resume
+    │   resume.md                   # your resume: edit this file
+    └───resumedown_files
+        │   paged.polyfill.min.js   # pagination
+        │   photo.svg               # placeholder photo: replace it with yours
+        │   resume.css              # layout
+        │   theme.css               # colours and fonts, yours to edit
+        └───fontawesome
+            ├───css
+            │       all.min.css     # Font Awesome >= 7 (free icons)
+            └───webfonts
+                    fa-brands-400.woff2
+                    fa-regular-400.woff2
+                    fa-solid-900.woff2
+                    fa-v4compatibility.woff2    
 ```
 
 Follow these steps to customize it to your needs:
 
 1. Edit `resume.md` with your information.
 2. Optional: to change colours and fonts, uncomment the `css` lines in the frontmatter
-   of `resume.md`, then edit `resumedown_files/theme.css`.
+   of `resume.md`, then edit `resumedown_files/theme.css`.   
 3. Save, then run `render_resume()` to generate html page.
 4. You can display html page with `preview_resume()` or directly use `render_pdf()`.
+
+To use `fontawesome` icons (free), let's check https://fontawesome.com/icons. 
+Then you can provide html code inside your markdown resume (for example with discord icon).
+
+```html
+<i class="fa-brands fa-discord"></i>
+```
 
 ### The sidebar must fit on page 1
 

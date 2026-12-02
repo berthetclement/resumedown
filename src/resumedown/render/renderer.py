@@ -10,6 +10,7 @@ from mdit_py_plugins.front_matter import front_matter_plugin
 from resumedown.conventions import (
     CONTAINER_NAME,
     PATH_CSS_BUILTIN,
+    PATH_FONT_AWESOME_CSS_BUILTIN,
     PATH_JS_BUILTIN,
 )
 from resumedown.render.constants import CONTENT_KEY, CSS_KEY, JS_KEY, TOKEN_FRONT_MATTER
@@ -101,9 +102,12 @@ def render_resume(md_path: str | Path) -> Path:
     # frontmatter cannot add scripts (.claude/rules/conventions.md "Frontmatter")
     css = [PATH_CSS_BUILTIN] + _asset_list(frontmatter.get(CSS_KEY))
 
+    # use fontawesome css
+    fontawesome_css = [PATH_FONT_AWESOME_CSS_BUILTIN]
+
     final_html = template.render(
         **{
-            CSS_KEY: css,
+            CSS_KEY: css + fontawesome_css,
             JS_KEY: [PATH_JS_BUILTIN],
             CONTENT_KEY: body_html,
         }

@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -6,6 +7,7 @@ from pydantic import BaseModel
 from resumedown.conventions import (
     ASSET_CSS_BUILTIN_FILE_NAME,
     ASSET_CSS_USER_FILE_NAME,
+    ASSET_FONT_AWESOME_FOLDER_NAME,
     ASSET_JS_BUILTIN_FILE_NAME,
     ASSET_PHOTO_FILE_NAME,
     ASSETS_FOLDER_NAME,
@@ -117,4 +119,14 @@ def init_resume(path: str | Path = INIT_RESUME_FILE_NAME) -> Path:
     files = [ASSET_CSS_USER_FILE_NAME, ASSET_CSS_BUILTIN_FILE_NAME, ASSET_JS_BUILTIN_FILE_NAME, ASSET_PHOTO_FILE_NAME]
     for asset_name in files:
         shutil.copy(RESOURCE_ASSETS_PATH / asset_name, dir_assets)
+
+    # font awesome assets
+    dir_assets_fontawesome = dir_assets / ASSET_FONT_AWESOME_FOLDER_NAME
+    dir_assets_fontawesome.mkdir(parents=True, exist_ok=False)
+    list_dir_src = os.listdir(RESOURCE_ASSETS_PATH / ASSET_FONT_AWESOME_FOLDER_NAME)
+
+    for dir in list_dir_src:
+        src = RESOURCE_ASSETS_PATH / ASSET_FONT_AWESOME_FOLDER_NAME / dir
+        dest = dir_assets_fontawesome / dir
+        shutil.copytree(src, dest)
     return md_path
