@@ -10,6 +10,7 @@ from mdit_py_plugins.front_matter import front_matter_plugin
 from resumedown.conventions import (
     CONTAINER_NAME,
     PATH_CSS_BUILTIN,
+    PATH_FONT_AWESOME_CSS_BUILTIN,
     PATH_JS_BUILTIN,
 )
 from resumedown.render.constants import CONTENT_KEY, CSS_KEY, JS_KEY, TOKEN_FRONT_MATTER
@@ -97,9 +98,12 @@ def render_resume(md_path: str | Path) -> Path:
 
     template = _env.get_template("resume.html.j2")
 
-    # the built-in stylesheet first, then the frontmatter's, so a user theme wins;
-    # frontmatter cannot add scripts (.claude/rules/conventions.md "Frontmatter")
-    css = [PATH_CSS_BUILTIN] + _asset_list(frontmatter.get(CSS_KEY))
+    # Loading CSS in the right order is important:
+    # Font Awesome css first (could be overridden by the built-in stylesheet and by user theme)
+    # the built-in stylesheet (can be overridden by user theme)
+    # then the frontmatter's, so a user theme wins;
+    # user's frontmatter adds CSS only, no JS (conventions.md "Frontmatter")
+    css = [PATH_FONT_AWESOME_CSS_BUILTIN, PATH_CSS_BUILTIN] + _asset_list(frontmatter.get(CSS_KEY))
 
     final_html = template.render(
         **{

@@ -54,11 +54,53 @@ uv run pre-commit run --all-files  # every hook on the whole repo
   - Needs a real clone with history: a ZIP or a shallow clone gets a wrong version.
 - Package metadata:
   - `license = "MIT"` with `license-files` (PEP 639), no `License ::` classifier.
-  - Third-party code shipped in the wheel brings its licence into `licenses/` (today
-    paged.js: update it with the `.min.js`).
+  - Third-party code shipped in the wheel brings its licence into `licenses/`: see
+    "Third-party assets".
   - Python classifiers list exactly the CI matrix versions: add a version to both,
     never to one.
   - The sdist holds only `src`, `tests` and `licenses`.
+
+## Third-party assets
+
+Shipped in `src/resumedown/assets/`, copied into each resume's `resumedown_files/` by
+`init_resume()`. The page works offline and never points to a CDN.
+
+- **paged.js**: `paged.polyfill.min.js`, licence in `licenses/pagedjs-LICENSE.md`.
+- **Font Awesome Free** (icons, as pagedown):
+  - Source: the `fontawesome-free-X.Y.Z-web.zip` asset of a
+    [GitHub release](https://github.com/FortAwesome/Font-Awesome/releases). No
+    account needed, unlike the download on fontawesome.com.
+  - Not the "kit": a hosted script, needs an account and a network.
+  - From the zip, keep only, in `src/resumedown/assets/fontawesome/`, same layout (the
+    CSS loads `../webfonts/`):
+    - `css/all.min.css`: the one stylesheet the renderer links. It covers every
+      style (solid, regular, brands) and the old icon names.
+    - `webfonts/*.woff2`: the fonts `all.min.css` loads, all of them. Check with
+      `grep -o 'url([^)]*)' all.min.css`.
+  - `LICENSE.txt` goes to `licenses/fontawesome-LICENSE.txt`: declared by
+    `license-files`, it ships in the wheel's `.dist-info`, not in every resume.
+  - Everything else is left out: copied into every resume, used by nothing.
+    - `css/` other files: the same rules split per style, or unminified.
+    - `js/`, `svgs/`, `sprites/`: other ways to draw icons (script, one SVG per
+      icon); one way is enough.
+    - `less/`, `scss/`, `metadata/`: sources and data for rebuilding the CSS.
+  - Never strip the licence comment at the top of `all.min.css`: it is the attribution
+    that travels with each resume.
+  - No markdown-it plugin: HTML is enabled, so `<i class="fa-solid fa-envelope"></i>`
+    in the `.md` reaches the page as is.
+- Upgrade: replace the files and the licence in one commit, version in the message.
+  Check the icons in a rendered PDF.
+
+## AI use
+
+- The repo is set up for Claude Code: `CLAUDE.md`, `.claude/rules/`, skill
+  `resume-stylesheet`. Any assistant can read them; they are the same rules as here.
+- `@claude` on an issue or a PR: maintainer only. It plans by default, implements
+  only when asked, opens a PR, never merges.
+- Claude review on a PR: triggered by a label, a first pass only. A human reviews
+  and merges every PR.
+- Contributors may use AI. You are responsible for what you submit: you have run
+  the checks and you can explain every line.
 
 ## Release Process
 

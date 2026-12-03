@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `photo.svg` in `resumedown_files/` (#31).
 - Python 3.14 support, tested on Linux, Windows and macOS (#27).
   - Python 3.15 is not supported yet: [PyYAML](https://pypi.org/project/PyYAML/) has no wheels for it (#28).
+- Font Awesome Free 7.3.1 icons: write `<i class="fa-brands fa-github"></i>` in the `.md` (#35).
 
 ### Fixed
 - A long skills list no longer pushes the main column to page 2: new resumes
