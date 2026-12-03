@@ -1,4 +1,3 @@
-import os
 import shutil
 from pathlib import Path
 
@@ -112,7 +111,8 @@ def init_resume(path: str | Path = INIT_RESUME_FILE_NAME) -> Path:
 
     _write_model_to_markdown(DEFAULT_RESUME, md_path)
 
-    # copy on disk all files needed for rendering
+    # copy on disk:
+    # - rendering files
     dir_assets = output_dir / ASSETS_FOLDER_NAME
     dir_assets.mkdir(parents=True, exist_ok=False)
 
@@ -120,13 +120,7 @@ def init_resume(path: str | Path = INIT_RESUME_FILE_NAME) -> Path:
     for asset_name in files:
         shutil.copy(RESOURCE_ASSETS_PATH / asset_name, dir_assets)
 
-    # font awesome assets
-    dir_assets_fontawesome = dir_assets / ASSET_FONT_AWESOME_FOLDER_NAME
-    dir_assets_fontawesome.mkdir(parents=True, exist_ok=False)
-    list_dir_src = os.listdir(RESOURCE_ASSETS_PATH / ASSET_FONT_AWESOME_FOLDER_NAME)
+    # - font awesome assets
+    shutil.copytree(RESOURCE_ASSETS_PATH / ASSET_FONT_AWESOME_FOLDER_NAME, dir_assets / ASSET_FONT_AWESOME_FOLDER_NAME)
 
-    for dir in list_dir_src:
-        src = RESOURCE_ASSETS_PATH / ASSET_FONT_AWESOME_FOLDER_NAME / dir
-        dest = dir_assets_fontawesome / dir
-        shutil.copytree(src, dest)
     return md_path

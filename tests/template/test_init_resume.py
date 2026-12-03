@@ -11,7 +11,7 @@ from resumedown.conventions import (
     ASSETS_FOLDER_NAME,
     INIT_RESUME_FILE_NAME,
 )
-from resumedown.template.markdown_writer import RESOURCE_ASSETS_PATH, init_resume
+from resumedown.template.markdown_writer import init_resume
 
 
 def test_init_resume_raise_wrong_extension() -> None:
@@ -104,10 +104,15 @@ def test_init_resume_default(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) ->
         path = output_path_file.parent / ASSETS_FOLDER_NAME / asset
         assert path.is_file()
 
-    # check if font awesome assets are copied
-    given_dir = Path(RESOURCE_ASSETS_PATH / ASSET_FONT_AWESOME_FOLDER_NAME)
-    expected_dir = output_path_file.parent / ASSETS_FOLDER_NAME / ASSET_FONT_AWESOME_FOLDER_NAME
+    # check if font awesome assets are copied (directory and files)
+    assets_fontawesome_file_names = [
+        "css/all.min.css",
+        "webfonts/fa-brands-400.woff2",
+        "webfonts/fa-regular-400.woff2",
+        "webfonts/fa-solid-900.woff2",
+        "webfonts/fa-v4compatibility.woff2",
+    ]
 
-    list_given_files = [f.relative_to(given_dir.parent) for f in given_dir.rglob("*")]
-    list_expected_files = [f.relative_to(expected_dir.parent) for f in expected_dir.rglob("*")]
-    assert list_given_files == list_expected_files
+    for asset in assets_fontawesome_file_names:
+        path = output_path_file.parent / ASSETS_FOLDER_NAME / ASSET_FONT_AWESOME_FOLDER_NAME / asset
+        assert path.is_file()
