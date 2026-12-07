@@ -2,6 +2,7 @@ import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -9,6 +10,10 @@ from resumedown.conventions import ASSETS_FOLDER_NAME
 from resumedown.render import renderer_pdf
 from resumedown.render.renderer_pdf import _html_to_pdf, render_pdf
 from resumedown.template.markdown_writer import init_resume
+
+# check conftest.py for more details if needed
+if TYPE_CHECKING:
+    from playwright.sync_api import Page
 
 
 # no need ["pdf"] extra lib installed
@@ -45,7 +50,7 @@ def test_render_pdf_with_no_asset_folder(tmp_path: Path) -> None:
 
 # test html to pdf processing
 @pytest.mark.pdf
-def test_html_pdf_without_js(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_html_to_pdf_timeout_reports_page_errors(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     # given
     monkeypatch.setattr(renderer_pdf, "_PAGED_TIMEOUT_MS", 500)
 
@@ -62,46 +67,60 @@ def test_html_pdf_without_js(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) ->
 
 @pytest.mark.pdf
 @pytest.mark.parametrize("as_input", [str, Path])
-def test_render_pdf_produce_complete_pdf(tmp_path: Path, as_input: Callable[[Path], str | Path]) -> None:
+def test_render_pdf_writes_pdf_next_to_md(tmp_path: Path, as_input: Callable[[Path], str | Path]) -> None:
     # given
     test_path = tmp_path / "test_render_pdf"
     md_path = init_resume(path=test_path)
 
-    # then
+    # when
     output_pdf_path = render_pdf(as_input(md_path))
+
+    # then
     assert output_pdf_path == md_path.with_suffix(".pdf")
     assert output_pdf_path.read_bytes().startswith(b"%PDF")
 
 
 @pytest.mark.pdf
-def test_sidebar_starts_level_with_main_on_page_one(tmp_path: Path) -> None:
+def test_sidebar_starts_level_with_main_on_page_one(tmp_path: Path, paged_page: Callable[[Path], "Page"]) -> None:
     """The sidebar sits at the top of page 1, not pushed below the header (#31)."""
-    from playwright.sync_api import sync_playwright
-
     from resumedown.render.renderer import render_resume
-    from resumedown.render.server import local_server
 
     # given
     md_path = init_resume(path=tmp_path / "sidebar")
     html_path = render_resume(md_path)
 
-    with local_server(html_path.parent) as base_url, sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
-        try:
-            page = browser.new_page()
-            page.add_init_script("window.PagedConfig = { after: () => { window.__pagedDone = true } }")
-            page.goto(f"{base_url}/{html_path.name}")
-            page.wait_for_function("window.__pagedDone === true")
+    # when
+    page = paged_page(html_path)
 
-            # then — a blank page cannot pass: pagination ran
-            assert page.eval_on_selector_all(".pagedjs_page", "e => e.length") > 0
+    # then
+    contact_top = page.locator('[data-id="contact"]').first.bounding_box()
+    main_top = page.locator('[data-id="main"]').first.bounding_box()
+    assert contact_top is not None
+    assert main_top is not None
 
-            contact_top = page.locator('[data-id="contact"]').first.bounding_box()
-            main_top = page.locator('[data-id="main"]').first.bounding_box()
-            assert contact_top is not None
-            assert main_top is not None
+    # same top, within 1 px: the sidebar is at the top of the page
+    assert abs(contact_top["y"] - main_top["y"]) < 1
 
-            # same top, within 1 px: the sidebar is at the top of the page
-            assert abs(contact_top["y"] - main_top["y"]) < 1
-        finally:
-            browser.close()
+
+@pytest.mark.pdf
+def test_fontawesome_icons_render_correctly(tmp_path: Path, paged_page: Callable[[Path], "Page"]) -> None:
+    """Test that Font Awesome icons are loads correcly by Chromium"""
+    from resumedown.render.renderer import render_resume
+
+    # given
+    md_path = init_resume(path=tmp_path / "test_fontawesome")
+    fa_icone = '<i class="fa-brands fa-github"></i>'
+    md_path.write_text(f"# Resume\n\nSome text.\n\n# Font Awesome\n\n{fa_icone}", encoding="utf-8")
+    html_path = render_resume(md_path)
+
+    # when
+    page = paged_page(html_path)
+
+    # then
+    statuses = page.evaluate(
+        """async () => {await document.fonts.ready;
+        return [...document.fonts]
+        .filter(f => f.family.replace(/["']/g, '') === 'Font Awesome 7 Brands')
+        .map(f => f.status);}"""
+    )
+    assert statuses == ["loaded"]

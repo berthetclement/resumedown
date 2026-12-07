@@ -42,6 +42,13 @@ paths:
        registered **before** `goto()` (the polyfill reads its config once, on load)
      - no fixed sleep, no `networkidle`
      - timeout (`_PAGED_TIMEOUT_MS`): `RuntimeError` carrying the page's JS errors
+- When the user sees a failure:
+  - Python side (steps 1 to 3): at once.
+  - In the page (JS error, paged.js broken or missing): only at the timeout, 30 s.
+    Python cannot see paged.js fail, only the "done" signal never arriving.
+  - A JS error alone fails nothing: the page may still paginate, and its PDF is
+    right. Errors (`pageerror`: uncaught exceptions only, not 404s or
+    `console.error`) only explain a timeout.
      - `print_background=True` (the sidebar band is a CSS background) and
        `prefer_css_page_size=True` (`@page` sets the format): both load-bearing
 
