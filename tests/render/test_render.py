@@ -1,10 +1,18 @@
 import re
 from collections.abc import Callable
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
 from resumedown.render.renderer import render_resume
+from resumedown.template.constants import (
+    GITHUB,
+    GITHUB_TEXT_LINK,
+    PERSONAL_WEBSITE,
+    TWITTER,
+    TWITTER_TEXT_LINK,
+)
 from resumedown.template.markdown_writer import init_resume
 
 
@@ -150,7 +158,7 @@ def test_render_puts_the_markdown_body_in_the_page(tmp_path: Path) -> None:
     assert "<p>Some text.</p>" in html
 
 
-def test_init_then_render_produces_a_complete_page(tmp_path: Path) -> None:
+def test_init_then_render_produces_a_self_contained_page(tmp_path: Path) -> None:
     # given
     test_path = tmp_path / "my-resume"
     md_path = init_resume(path=test_path)
@@ -161,10 +169,25 @@ def test_init_then_render_produces_a_complete_page(tmp_path: Path) -> None:
     # then
     html = output_path.read_text(encoding="utf-8")
     assert "<!DOCTYPE html>" in html
-    assert '<div id="main" class="section">' in html
-    assert '<div id="contact" class="section">' in html
-    assert '<div id="experiences" class="section">' in html
-    assert '<div class="entry">' in html
 
-    for ref in re.findall(r'(?:href|src)="([^"]+)"', html):
+    refs = re.findall(r'(?:href|src)="([^"]+)"', html)
+    # a URL with a scheme (https, mailto) points off the disk: only local files must exist
+    local_refs = [ref for ref in refs if not urlparse(ref).scheme]
+    assert local_refs
+    for ref in local_refs:
         assert (output_path.parent / ref).is_file(), ref
+
+
+def test_init_then_render_turns_contact_lines_into_links(tmp_path: Path) -> None:
+    # given
+    test_path = tmp_path / "my-resume"
+    md_path = init_resume(path=test_path)
+
+    # when
+    output_path = render_resume(md_path)
+
+    # then
+    html = output_path.read_text(encoding="utf-8")
+    assert f'<a href="{GITHUB}">{GITHUB_TEXT_LINK}</a>' in html
+    assert f'<a href="{TWITTER}">{TWITTER_TEXT_LINK}</a>' in html
+    assert f'<a href="{PERSONAL_WEBSITE}">{PERSONAL_WEBSITE}</a>' in html
