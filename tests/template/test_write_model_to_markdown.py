@@ -1,4 +1,5 @@
 from itertools import pairwise
+from pathlib import Path
 
 from resumedown.models.constants import (
     CONTACT_SECTION_TITLE,
@@ -9,6 +10,7 @@ from resumedown.models.constants import (
     SKILLS_SECTION_TITLE,
 )
 from resumedown.models.resume_model import Resume
+from resumedown.template.markdown_writer import _write_model_to_markdown
 
 """Pin the Markdown contract that `_write_model_to_markdown` produces.
 
@@ -47,6 +49,18 @@ def _section_lines(content: str, section_name: str) -> list[str]:
 def _is_plain_text(line: str) -> bool:
     """A line that would merge into the previous paragraph — not a heading, bullet or fence."""
     return bool(line) and not line.startswith(("#", "- ", ":::", "{#"))
+
+
+def test_write_model_to_markdown_creates_a_file(tmp_path: Path, default_resume: Resume) -> None:
+    # given
+    md_path = tmp_path / "resume.md"
+
+    # when
+    _write_model_to_markdown(default_resume, md_path)
+
+    # then
+    assert md_path.exists()
+    assert md_path.read_text(encoding="utf-8").startswith("---\n# Optional:")
 
 
 # test building section according to Pydantic fields

@@ -13,6 +13,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Python 3.15 is not supported yet: [PyYAML](https://pypi.org/project/PyYAML/) has no wheels for it (#28).
 - Font Awesome Free 7.3.1 icons: write `<i class="fa-brands fa-github"></i>` in the `.md` (#35).
 
+### Changed
+- Links are coloured, so they read as clickable in the PDF (#37).
+- More room for the main column: the sidebar is narrower (58mm), and the sidebar,
+  entry subtitles and bullet points use a smaller font (#37).
+- New resumes start from a fuller example: Font Awesome icons and links (GitHub, X,
+  website) in the contact block, skills grouped by domain, and a consistent career
+  and education timeline (#37).
+
 ### Fixed
 - A long skills list no longer pushes the main column to page 2: new resumes
   write `#contact` and `#skills` before `#main`, with a compact skills list.

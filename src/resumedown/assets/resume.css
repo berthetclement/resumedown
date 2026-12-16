@@ -29,7 +29,7 @@
   --content-width: calc(var(--page-width) - var(--margin-left) - var(--margin-right));
 
   /* two columns */
-  --sidebar-width: 65mm;   /* 31% of A4 — two-column CVs sit around 28-35% */
+  --sidebar-width: 58mm;   /* two-column CVs sit around 27-32% */
   --sidebar-band: var(--sidebar-width);
   --sidebar-padding: 5mm;
   --sidebar-padding-right: 6mm;
@@ -99,7 +99,8 @@ h1, h2, h3 {
   color: var(--heading-color);
 }
 
-a { color: inherit; text-decoration: none; }
+/* coloured so whoever reads the PDF can tell a link is clickable */
+a { color: var(--dot-color); text-decoration: none; }
 img { max-width: 100%; }
 
 /* --------------------------------------------------------------------------
@@ -135,7 +136,7 @@ img { max-width: 100%; }
   width: var(--sidebar-band);
   padding-left: var(--sidebar-padding);
   padding-right: var(--sidebar-padding-right);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 /* The photo slot at the top of #contact. Without a width, `img { max-width: 100% }`
@@ -303,8 +304,8 @@ img { max-width: 100%; }
   grid-row: 2;
   justify-self: start;
   margin: 0.5mm 0 0 0;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 400;
   color: #333;
 }
 
@@ -359,7 +360,7 @@ img { max-width: 100%; }
 
 .entry > ul li {
   margin-bottom: 1mm;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 
 /* --------------------------------------------------------------------------
