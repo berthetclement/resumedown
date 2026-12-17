@@ -62,6 +62,22 @@ def test_resume_section_titles() -> None:
     assert model_dict_title == expected_dict_title
 
 
+def test_resume_section_json_extra() -> None:
+    # given
+    expected_dict_extra = {
+        "main": None,
+        "contact": None,
+        "skills": None,
+        "experiences": None,
+        "education": {"font_awesome": ".fa-suitcase"},
+        "personal_projects": None,
+        "languages": None,
+    }
+    # test
+    model_dict_extra = {field: info.json_schema_extra for field, info in Resume.model_fields.items()}
+    assert model_dict_extra == expected_dict_extra
+
+
 # No optional fields: a default (None, "") leaves a line missing or empty
 # and a hole in an Entry shifts every CSS position after it
 @pytest.mark.parametrize(

@@ -37,8 +37,8 @@
   --main-gap: 8mm;
 
   /* the timeline */
-  --date-width: 18mm;
-  --date-gap: 5mm;
+  --date-width: 12mm;
+  --date-gap: 10mm;
   --rule-x: calc(var(--date-width) + var(--date-gap) / 2);
   --text-x: calc(var(--date-width) + var(--date-gap));
   --rule-color: hsl(210, 40%, 76%);
@@ -174,21 +174,18 @@ img { max-width: 100%; }
   break-after: avoid;
 }
 
-/* Icons from `data-icon` on the {#id} line. Emoji for now — swapping in Font
-   Awesome later means changing these rules, nothing else. */
+/* Icons font awesome called from `--fa` class*/
 /* centred on the rule: the h2 starts at --text-x, the rule sits at --rule-x */
-.section[data-icon] h2::before {
+.section h2::before {
   position: absolute;
   left: calc(var(--rule-x) - var(--text-x) - 0.5em);
-  font-size: 0.9rem;
-  content: "\25CF";
+  width: 1em;
+  text-align: center;
+  font: var(--fa-font-solid);
+  line-height: inherit;
+  content: var(--fa, none);
   color: var(--dot-color);
 }
-
-.section[data-icon="suitcase"] h2::before { content: "\1F4BC"; }
-.section[data-icon="graduation-cap"] h2::before { content: "\1F393"; }
-.section[data-icon="folder-open"] h2::before { content: "\1F4C2"; }
-.section[data-icon="user"] h2::before { content: "\1F464"; }
 
 #contact h2,
 #skills h2 {
