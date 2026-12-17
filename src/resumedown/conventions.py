@@ -9,6 +9,12 @@ CUSTOM_FIELD = "markdown"
 # Conventions for Markdown headers
 HEADING_MARKERS = {1: "#", 2: "##", 3: "###", 4: "####"}
 
+# Font awesome model field metadata keys
+FONT_AWESOME_FIELD = "font_awesome"
+
+# conventions for font awesome icons used with css
+FA_TYPE_CLASS = ".fa-"
+
 
 # Heading levels for Markdown sections and entries
 def heading_marker(level: object) -> str | None:
