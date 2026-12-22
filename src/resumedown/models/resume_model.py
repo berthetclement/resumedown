@@ -2,12 +2,12 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field
 
-from resumedown.conventions import CUSTOM_FIELD, FA_TYPE_CLASS, FONT_AWESOME_FIELD
+from resumedown.conventions import CUSTOM_FIELD, FONT_AWESOME_FIELD
 from resumedown.models.constants import (
     CONTACT_SECTION_TITLE,
     EDUCATION_SECTION_TITLE,
     EXPERIENCES_SECTION_TITLE,
-    FA_ICON_SUITECASE,
+    FA_ICON_SUITCASE,
     LANGUAGES_SECTION_TITLE,
     PERSONAL_PROJECTS_SECTION_TITLE,
     SKILLS_SECTION_TITLE,
@@ -70,7 +70,7 @@ class Resume(BaseModel):
     main: Main
     experiences: list[Entry] = Field(title=EXPERIENCES_SECTION_TITLE)
     education: list[Entry] = Field(
-        title=EDUCATION_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_TYPE_CLASS + FA_ICON_SUITECASE}
+        title=EDUCATION_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_ICON_SUITCASE}
     )
     personal_projects: list[Entry] = Field(title=PERSONAL_PROJECTS_SECTION_TITLE)
     languages: list[TitledEntry] = Field(title=LANGUAGES_SECTION_TITLE)

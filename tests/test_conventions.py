@@ -1,6 +1,6 @@
 import pytest
 
-from resumedown.conventions import SECTION_BREAK, anchor, heading_marker, join_blocks
+from resumedown.conventions import SECTION_BREAK, attrs_section_builder, heading_marker, join_blocks
 
 
 # join_blocks owns the separator: one blank line inside a section, two between sections.
@@ -47,5 +47,9 @@ def test_heading_marker_rejects_anything_else(level: object) -> None:
     assert heading_marker(level) is None
 
 
-def test_anchor_is_the_attrs_block_syntax() -> None:
-    assert anchor("experiences") == "{#experiences}"
+def test_attrs_section_builder_id_only_syntax() -> None:
+    assert attrs_section_builder("experiences", None) == "{#experiences}"
+
+
+def test_attrs_section_builder_id_and_css_class_syntax() -> None:
+    assert attrs_section_builder("experiences", "fa-test") == "{#experiences .fa-test}"

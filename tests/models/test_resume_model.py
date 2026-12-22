@@ -69,7 +69,7 @@ def test_resume_section_json_extra() -> None:
         "contact": None,
         "skills": None,
         "experiences": None,
-        "education": {"font_awesome": ".fa-suitcase"},
+        "education": {"font_awesome": "fa-suitcase"},
         "personal_projects": None,
         "languages": None,
     }

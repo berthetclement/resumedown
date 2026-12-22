@@ -19,7 +19,7 @@ from resumedown.conventions import (
     INIT_RESUME_FILE_NAME,
     SECTION_BREAK,
     SECTION_TITLE_LEVEL,
-    anchor,
+    attrs_section_builder,
     heading_marker,
     join_blocks,
 )
@@ -58,12 +58,11 @@ def _section(
     lead: list[str] | None = None,
 ) -> str:
     """Wrap body blocks in the section container; `lead` blocks come before the title.
-    `extra_field` is the `json_schema_extra` contraining font awesome title icons"""
-    # Section id could include a font awesome icon
+    `extra_field` is the `json_schema_extra` containing font awesome title icons"""
+    # attrs could include a font awesome icon
     fa_marker = extra_field.get(FONT_AWESOME_FIELD) if isinstance(extra_field, dict) else None
-    if fa_marker is not None:
-        section_id = f"{section_id} {fa_marker}"
-    blocks = [anchor(section_id), FENCE_OPEN, *(lead or [])]
+    fa_marker = fa_marker if isinstance(fa_marker, str) else None
+    blocks = [attrs_section_builder(section_id, fa_marker), FENCE_OPEN, *(lead or [])]
 
     # 'title' is currently only associated with an h2 header (optional)
     if title is not None:

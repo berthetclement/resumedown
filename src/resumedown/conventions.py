@@ -12,9 +12,6 @@ HEADING_MARKERS = {1: "#", 2: "##", 3: "###", 4: "####"}
 # Font awesome model field metadata keys
 FONT_AWESOME_FIELD = "font_awesome"
 
-# conventions for font awesome icons used with css
-FA_TYPE_CLASS = ".fa-"
-
 
 # Heading levels for Markdown sections and entries
 def heading_marker(level: object) -> str | None:
@@ -53,9 +50,15 @@ FENCE_OPEN = f"{FENCE_MARKER} {CONTAINER_NAME}"
 FENCE_CLOSE = FENCE_MARKER
 
 
-# attrs_block_plugin
-def anchor(section_id: str) -> str:
-    return f"{{#{section_id}}}"
+# attrs_block_plugin (id name and optional CSS class)
+def attrs_section_builder(section_id: str, css_class: str | None) -> str:
+    # don't forget the space to separate the id from the class
+    start_with_section_id = f"{{#{section_id} "
+
+    strict_section_id = f"{{#{section_id}}}"
+    if css_class is None:
+        return strict_section_id
+    return f"{start_with_section_id}.{css_class}}}"
 
 
 # FOLDER NAMES FOR ASSETS
