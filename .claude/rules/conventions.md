@@ -134,6 +134,8 @@ Paris, France
 | 6 | `description` | `<ul><li>` | `.entry > ul > li` |
 
 - `description` as a plain `str`: a fourth `<p>` (`.entry > h4 + p + p + p + p`).
+- Location icon: `.entry:has(> h4) > p:nth-child(3)::before`, so `location` must stay
+  the 3rd child. A `+` selector loses its `::before` in paged.js (skill `resume-stylesheet`).
 - Never `p:nth-of-type(n)` from the entry start: cannot tell metadata from prose (made a
   `TitledEntry` paragraph bold once).
 - Keep the child combinator: `.entry > h4`, not `.entry h4`. Nothing nested (a loose

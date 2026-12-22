@@ -101,10 +101,10 @@ def test_sidebar_sections_come_before_main(default_markdown_resume_content: str)
         "{#contact}",
         "{#skills}",
         "{#main}",
-        "{#experiences}",
-        "{#education .fa-suitcase}",
-        "{#personal_projects}",
-        "{#languages}",
+        "{#experiences .fa-suitcase}",
+        "{#education .fa-graduation-cap}",
+        "{#personal_projects .fa-laptop-code}",
+        "{#languages .fa-globe}",
     ]
 
 

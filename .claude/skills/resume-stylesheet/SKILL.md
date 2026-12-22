@@ -61,6 +61,11 @@ Paged.js removes every rule whose selector contains `+` (or `:nth-of-type`,
 more on the same element wins, whatever the source order. So a catch-all for the
 `<p>` the chain does not claim must be written `:where(.entry > p)`, zero
 specificity. Measured on 0.4.3.
+A pseudo-element is lost entirely: `querySelectorAll` cannot match `::before`, and the
+re-inserted rule has none, so `.entry > h4 + p::before` draws nothing in Chromium (the
+PDF). Firefox may still show it, from the original stylesheet: check in Chromium.
+Address the line by position instead, guarded by the `<h4>` so prose never matches:
+`.entry:has(> h4) > p:nth-child(3)::before` (the location icon). Measured on 0.4.3.
 
 **Entry content is a grid, decoration is absolute.**
 *Symptom:* dates overlap or blur in the paginated output.

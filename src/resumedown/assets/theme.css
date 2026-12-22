@@ -29,12 +29,16 @@
 
   --root-font-size: 11pt;               /* scales the whole document */
 
+  /* ---- icons --------------------------------------------------------- */
+  /* The code of a Font Awesome solid icon, found on its page at fontawesome.com. */
+  --location-icon: "\f3c5";             /* fa-location-dot, before each location */
+
   /* ---- spacing — uncomment only if you need to --------------------------
      These are layout, not taste. Leaving them commented lets a later
      version of the library improve them for you. */
 
-  /* --date-width: 18mm; */             /* fits "Sept. 2021"; widen for longer dates */
-  /* --date-gap: 5mm; */
+  /* --date-width: 12mm; */             /* short dates (2021-09); widen for "Sept. 2021" */
+  /* --date-gap: 10mm; */
   /* --dot-size: 9px; */
 
   /* These two describe the same vertical line — the sidebar's width, and how

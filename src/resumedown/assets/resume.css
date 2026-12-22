@@ -53,6 +53,9 @@
   --muted-color: #777;
   --sidebar-bg: hsl(210, 100%, 97%);
   --root-font-size: 11pt;
+
+  /* fa-location-dot */
+  --location-icon: "\f3c5"; 
 }
 
 /* LITERAL VALUES ONLY. paged.js parses @page with its own parser and does not
@@ -184,7 +187,7 @@ img { max-width: 100%; }
   font: var(--fa-font-solid);
   line-height: inherit;
   content: var(--fa, none);
-  color: var(--dot-color);
+  color: inherit;
 }
 
 #contact h2,
@@ -316,6 +319,16 @@ img { max-width: 100%; }
   font-size: 0.85rem;
   color: var(--muted-color);
 }
+
+/* location icon. Not `h4 + p::before`: paged.js rewrites `+` selectors and drops
+   the pseudo-element. In an entry with an h4, the location is always the 3rd child
+   (h3, h4, location); entries without an h4 hold prose and must not match. */
+.entry:has(> h4) > p:nth-child(3)::before {
+  margin-right: 5px;
+  font: var(--fa-font-solid);
+  line-height: inherit;
+  content: var(--location-icon);
+}  
 
 /* The two dates are deliberately placed END ON TOP, against their order in the
    Markdown. Entries run most-recent-first, so reading the gutter straight down

@@ -68,10 +68,10 @@ def test_resume_section_json_extra() -> None:
         "main": None,
         "contact": None,
         "skills": None,
-        "experiences": None,
-        "education": {"font_awesome": "fa-suitcase"},
-        "personal_projects": None,
-        "languages": None,
+        "experiences": {"font_awesome": "fa-suitcase"},
+        "education": {"font_awesome": "fa-graduation-cap"},
+        "personal_projects": {"font_awesome": "fa-laptop-code"},
+        "languages": {"font_awesome": "fa-globe"},
     }
     # test
     model_dict_extra = {field: info.json_schema_extra for field, info in Resume.model_fields.items()}
