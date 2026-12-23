@@ -29,6 +29,21 @@ and assert nothing.
 
 
 # ----helper track Pydantic "section" tag with ("{#id}")
+
+
+# section id contains the field name, and optionally a font awesome class. The CSS addresses the section
+def _find_id_in_section(lines: list[str], section_name: str) -> int:
+    """Find the line number of the section id tag (equal or start with):
+    - strictly equal to `section_name`
+    - or starting by `section_name` + a space (currently we found only a font awesome class,
+    but the syntax allows more)"""
+    for i, line in enumerate(lines):
+        if line == f"{{#{section_name}}}" or line.startswith(f"{{#{section_name} "):
+            return i
+
+    raise ValueError(f"Section {section_name} not found in Markdown content")
+
+
 def _find_next_section(lines: list[str], start: int) -> int:
     for i in range(start + 1, len(lines)):
         if lines[i].startswith("{#"):
@@ -40,7 +55,7 @@ def _find_next_section(lines: list[str], start: int) -> int:
 def _section_lines(content: str, section_name: str) -> list[str]:
     """Lines from section {#section_name}, until the next."""
     lines = content.splitlines()
-    start = lines.index(f"{{#{section_name}}}")
+    start = _find_id_in_section(lines, section_name)
     end = _find_next_section(lines, start)
     return lines[start:end]
 
@@ -72,7 +87,6 @@ def test_each_field_gets_its_own_section(default_markdown_resume_content: str) -
         section = _section_lines(default_markdown_resume_content, field_name)
         content = [line for line in section if line]
 
-        assert content[0] == f"{{#{field_name}}}"
         assert content[1] == "::: section"
         assert content.count(":::") == 1
 
@@ -87,10 +101,10 @@ def test_sidebar_sections_come_before_main(default_markdown_resume_content: str)
         "{#contact}",
         "{#skills}",
         "{#main}",
-        "{#experiences}",
-        "{#education}",
-        "{#personal_projects}",
-        "{#languages}",
+        "{#experiences .fa-suitcase}",
+        "{#education .fa-graduation-cap}",
+        "{#personal_projects .fa-laptop-code}",
+        "{#languages .fa-globe}",
     ]
 
 
@@ -203,11 +217,7 @@ def test_experience_fields_appear_in_the_imposed_order(
 
 
 def test_every_model_value_reaches_the_file(default_resume: Resume, default_markdown_resume_content: str) -> None:
-    """Presence, not format: every value the model holds must land in its own section.
-
-    Derived from the model on purpose — it survives every formatting change, but still
-    fails if a section renders empty or a value lands in the wrong one.
-    """
+    """Every model value appears in the text of its own section of the .md."""
     for field_name in Resume.model_fields:
         body = "\n".join(_section_lines(default_markdown_resume_content, field_name))
 

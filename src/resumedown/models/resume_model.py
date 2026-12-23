@@ -2,11 +2,15 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field
 
-from resumedown.conventions import CUSTOM_FIELD
+from resumedown.conventions import CUSTOM_FIELD, FONT_AWESOME_FIELD
 from resumedown.models.constants import (
     CONTACT_SECTION_TITLE,
     EDUCATION_SECTION_TITLE,
     EXPERIENCES_SECTION_TITLE,
+    FA_ICON_GLOBE,
+    FA_ICON_GRADUATION,
+    FA_ICON_LAPTOP,
+    FA_ICON_SUITCASE,
     LANGUAGES_SECTION_TITLE,
     PERSONAL_PROJECTS_SECTION_TITLE,
     SKILLS_SECTION_TITLE,
@@ -62,11 +66,20 @@ class Entry(BaseModel):
 # The order is deliberate: the sidebar sections (`contact`, `skills`) come BEFORE
 # `main`. paged.js breaks the document at one point, in DOM order, so a sidebar
 # that overflows page 1 drags everything after it, `main` column included, to page 2.
+# font awesome icons are included in the title of a section
 class Resume(BaseModel):
     contact: BriefEntry = Field(title=CONTACT_SECTION_TITLE)
     skills: BriefEntry = Field(title=SKILLS_SECTION_TITLE)
     main: Main
-    experiences: list[Entry] = Field(title=EXPERIENCES_SECTION_TITLE)
-    education: list[Entry] = Field(title=EDUCATION_SECTION_TITLE)
-    personal_projects: list[Entry] = Field(title=PERSONAL_PROJECTS_SECTION_TITLE)
-    languages: list[TitledEntry] = Field(title=LANGUAGES_SECTION_TITLE)
+    experiences: list[Entry] = Field(
+        title=EXPERIENCES_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_ICON_SUITCASE}
+    )
+    education: list[Entry] = Field(
+        title=EDUCATION_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_ICON_GRADUATION}
+    )
+    personal_projects: list[Entry] = Field(
+        title=PERSONAL_PROJECTS_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_ICON_LAPTOP}
+    )
+    languages: list[TitledEntry] = Field(
+        title=LANGUAGES_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_ICON_GLOBE}
+    )

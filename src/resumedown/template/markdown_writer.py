@@ -1,7 +1,9 @@
 import shutil
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import BaseModel
+from pydantic.config import JsonDict
 
 from resumedown.conventions import (
     ASSET_CSS_BUILTIN_FILE_NAME,
@@ -13,10 +15,11 @@ from resumedown.conventions import (
     CUSTOM_FIELD,
     FENCE_CLOSE,
     FENCE_OPEN,
+    FONT_AWESOME_FIELD,
     INIT_RESUME_FILE_NAME,
     SECTION_BREAK,
     SECTION_TITLE_LEVEL,
-    anchor,
+    attrs_section_builder,
     heading_marker,
     join_blocks,
 )
@@ -47,9 +50,21 @@ def _field_blocks(model: BaseModel) -> list[str]:
     return blocks
 
 
-def _section(section_id: str, title: str | None, body: list[str], lead: list[str] | None = None) -> str:
-    """Wrap body blocks in the section container; `lead` blocks come before the title."""
-    blocks = [anchor(section_id), FENCE_OPEN, *(lead or [])]
+def _section(
+    section_id: str,
+    title: str | None,
+    extra_field: JsonDict | Callable[[JsonDict], None] | None,
+    body: list[str],
+    lead: list[str] | None = None,
+) -> str:
+    """Wrap body blocks in the section container; `lead` blocks come before the title.
+    `extra_field` is the `json_schema_extra` containing font awesome title icons"""
+    # attrs could include a font awesome icon
+    fa_marker = extra_field.get(FONT_AWESOME_FIELD) if isinstance(extra_field, dict) else None
+    fa_marker = fa_marker if isinstance(fa_marker, str) else None
+    blocks = [attrs_section_builder(section_id, fa_marker), FENCE_OPEN, *(lead or [])]
+
+    # 'title' is currently only associated with an h2 header (optional)
     if title is not None:
         blocks.append(f"{heading_marker(SECTION_TITLE_LEVEL)} {title}")
     blocks += body
@@ -78,7 +93,7 @@ def _write_model_to_markdown(model: Resume, file_path: Path) -> None:
 
         # the photo tops the sidebar, above the "Contact Information" title
         lead = [PHOTO_LINE] if field_name == "contact" else None
-        sections.append(_section(field_name, field_info.title, body, lead))
+        sections.append(_section(field_name, field_info.title, field_info.json_schema_extra, body, lead))
 
     document = join_blocks([YAML_FRONT_MATTER] + sections, SECTION_BREAK)
     file_path.write_text(document + "\n", encoding="utf-8")

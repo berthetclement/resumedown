@@ -64,7 +64,14 @@ Paris, France
 - `{#id}`: on its own line, **before** the block it targets.
   - Trailing form (`## Title {#id}`) does not work with `attrs_block_plugin`.
   - Binds to the next block of any kind; blank lines change nothing (measured). A
-    stray anchor silently decorates whatever follows.
+    stray attrs line silently decorates whatever follows.
+  - Optional icon class: `{#experiences .fa-suitcase}` gives
+    `<div id="experiences" class="fa-suitcase section">`; `.section h2::before` reads
+    the `--fa` variable that Font Awesome sets on that class.
+  - Only `attrs_section_builder()` (`conventions.py`) writes this line: it owns the
+    `{`, `#`, `.`, `}`. The class comes from the field's
+    `json_schema_extra={FONT_AWESOME_FIELD: "fa-..."}`, stored without the dot.
+  - Invalid syntax (`.a.b`, a space in the id) renders as a plain `<p>`, silently.
 - The container wraps the whole section, heading included: every direct child of a
   CSS Grid is its own item, so heading and content must move as one.
 - Separators: one blank line between blocks, two between sections.
@@ -134,6 +141,8 @@ Paris, France
 | 6 | `description` | `<ul><li>` | `.entry > ul > li` |
 
 - `description` as a plain `str`: a fourth `<p>` (`.entry > h4 + p + p + p + p`).
+- Location icon: `.entry:has(> h4) > p:nth-child(3)::before`, so `location` must stay
+  the 3rd child. A `+` selector loses its `::before` in paged.js (skill `resume-stylesheet`).
 - Never `p:nth-of-type(n)` from the entry start: cannot tell metadata from prose (made a
   `TitledEntry` paragraph bold once).
 - Keep the child combinator: `.entry > h4`, not `.entry h4`. Nothing nested (a loose

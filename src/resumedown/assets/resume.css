@@ -37,8 +37,8 @@
   --main-gap: 8mm;
 
   /* the timeline */
-  --date-width: 18mm;
-  --date-gap: 5mm;
+  --date-width: 12mm;
+  --date-gap: 10mm;
   --rule-x: calc(var(--date-width) + var(--date-gap) / 2);
   --text-x: calc(var(--date-width) + var(--date-gap));
   --rule-color: hsl(210, 40%, 76%);
@@ -53,6 +53,9 @@
   --muted-color: #777;
   --sidebar-bg: hsl(210, 100%, 97%);
   --root-font-size: 11pt;
+
+  /* fa-location-dot */
+  --location-icon: "\f3c5"; 
 }
 
 /* LITERAL VALUES ONLY. paged.js parses @page with its own parser and does not
@@ -174,21 +177,18 @@ img { max-width: 100%; }
   break-after: avoid;
 }
 
-/* Icons from `data-icon` on the {#id} line. Emoji for now — swapping in Font
-   Awesome later means changing these rules, nothing else. */
+/* Icons font awesome called from `--fa` class*/
 /* centred on the rule: the h2 starts at --text-x, the rule sits at --rule-x */
-.section[data-icon] h2::before {
+.section h2::before {
   position: absolute;
   left: calc(var(--rule-x) - var(--text-x) - 0.5em);
-  font-size: 0.9rem;
-  content: "\25CF";
-  color: var(--dot-color);
+  width: 1em;
+  text-align: center;
+  font: var(--fa-font-solid);
+  line-height: inherit;
+  content: var(--fa, none);
+  color: inherit;
 }
-
-.section[data-icon="suitcase"] h2::before { content: "\1F4BC"; }
-.section[data-icon="graduation-cap"] h2::before { content: "\1F393"; }
-.section[data-icon="folder-open"] h2::before { content: "\1F4C2"; }
-.section[data-icon="user"] h2::before { content: "\1F464"; }
 
 #contact h2,
 #skills h2 {
@@ -319,6 +319,16 @@ img { max-width: 100%; }
   font-size: 0.85rem;
   color: var(--muted-color);
 }
+
+/* location icon. Not `h4 + p::before`: paged.js rewrites `+` selectors and drops
+   the pseudo-element. In an entry with an h4, the location is always the 3rd child
+   (h3, h4, location); entries without an h4 hold prose and must not match. */
+.entry:has(> h4) > p:nth-child(3)::before {
+  margin-right: 5px;
+  font: var(--fa-font-solid);
+  line-height: inherit;
+  content: var(--location-icon);
+}  
 
 /* The two dates are deliberately placed END ON TOP, against their order in the
    Markdown. Entries run most-recent-first, so reading the gutter straight down

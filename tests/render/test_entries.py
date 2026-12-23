@@ -117,6 +117,18 @@ def test_section_id_and_class_survive_the_transform() -> None:
     assert '<div id="experiences" class="section">' in html
 
 
+def test_section_id_with_font_awesome_class_survives_the_transform() -> None:
+    # given
+    # the icon class sits in the attrs block, next to the id
+    experiences = "{#experiences .fa-suitcase}\n::: section\n### Acme Corp\n\n2020\n\n:::"
+
+    # when
+    html = _render(experiences)
+
+    # then
+    assert '<div id="experiences" class="fa-suitcase section">' in html
+
+
 def test_heading_deeper_than_an_entry_stays_inside_it() -> None:
     # given
     markdown = (
