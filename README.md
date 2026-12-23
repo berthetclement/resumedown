@@ -117,6 +117,16 @@ Then you can provide html code inside your markdown resume (for example with dis
 <i class="fa-brands fa-discord"></i>
 ```
 
+The main section titles get an icon from their attribute line: `{#experiences .fa-suitcase}`.
+Replace `fa-suitcase` with another Font Awesome solid icon class (for example `.fa-briefcase`),
+or remove it (`{#experiences}`) for none.
+The icon before each location is set by `--location-icon` in `theme.css`.
+
+### Write short dates
+
+The date column is 12mm wide: write short dates (`2021-09`, `2021`). For longer ones
+("Sept. 2021"), widen `--date-width` in `theme.css`.
+
 ### The sidebar must fit on page 1
 
 The right column holds `#contact` and `#skills`, and they come first in the file, before

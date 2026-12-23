@@ -124,3 +124,30 @@ def test_fontawesome_icons_render_correctly(tmp_path: Path, paged_page: Callable
         .map(f => f.status);}"""
     )
     assert statuses == ["loaded"]
+
+
+@pytest.mark.pdf
+def test_fontawesome_fa_icons_survive_to_pagedjs_transform(
+    tmp_path: Path, paged_page: Callable[[Path], "Page"]
+) -> None:
+    """Test that Font Awesome icons values survive the paged.js transform"""
+    from resumedown.render.renderer import render_resume
+
+    # given
+    md_path = init_resume(path=tmp_path / "test_fontawesome_values")
+    html_path = render_resume(md_path)
+
+    # when
+    page = paged_page(html_path)
+
+    # then
+    fa_suitcase_code = '"\uf0f2"'
+    fa_location_code = '"\uf3c5"'
+
+    icons = page.evaluate(
+        """() => [
+        getComputedStyle(document.querySelector('#experiences h2'), '::before').content,
+        getComputedStyle(document.querySelector('.entry:has(> h4) > p:nth-child(3)'), '::before').content,
+        ]"""
+    )
+    assert icons == [fa_suitcase_code, fa_location_code]

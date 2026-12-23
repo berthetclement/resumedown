@@ -191,3 +191,19 @@ def test_init_then_render_turns_contact_lines_into_links(tmp_path: Path) -> None
     assert f'<a href="{GITHUB}">{GITHUB_TEXT_LINK}</a>' in html
     assert f'<a href="{TWITTER}">{TWITTER_TEXT_LINK}</a>' in html
     assert f'<a href="{PERSONAL_WEBSITE}">{PERSONAL_WEBSITE}</a>' in html
+
+
+def test_init_then_render_add_icons_in_sections(tmp_path: Path) -> None:
+    # given
+    test_path = tmp_path / "my-resume"
+    md_path = init_resume(path=test_path)
+
+    # when
+    output_path = render_resume(md_path)
+
+    # then
+    html = output_path.read_text(encoding="utf-8")
+    assert '<div id="experiences" class="fa-suitcase section">' in html
+    assert '<div id="education" class="fa-graduation-cap section">' in html
+    assert '<div id="personal_projects" class="fa-laptop-code section">' in html
+    assert '<div id="languages" class="fa-globe section">' in html

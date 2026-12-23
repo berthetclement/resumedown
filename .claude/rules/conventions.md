@@ -64,7 +64,14 @@ Paris, France
 - `{#id}`: on its own line, **before** the block it targets.
   - Trailing form (`## Title {#id}`) does not work with `attrs_block_plugin`.
   - Binds to the next block of any kind; blank lines change nothing (measured). A
-    stray anchor silently decorates whatever follows.
+    stray attrs line silently decorates whatever follows.
+  - Optional icon class: `{#experiences .fa-suitcase}` gives
+    `<div id="experiences" class="fa-suitcase section">`; `.section h2::before` reads
+    the `--fa` variable that Font Awesome sets on that class.
+  - Only `attrs_section_builder()` (`conventions.py`) writes this line: it owns the
+    `{`, `#`, `.`, `}`. The class comes from the field's
+    `json_schema_extra={FONT_AWESOME_FIELD: "fa-..."}`, stored without the dot.
+  - Invalid syntax (`.a.b`, a space in the id) renders as a plain `<p>`, silently.
 - The container wraps the whole section, heading included: every direct child of a
   CSS Grid is its own item, so heading and content must move as one.
 - Separators: one blank line between blocks, two between sections.

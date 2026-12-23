@@ -13,9 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Python 3.15 is not supported yet: [PyYAML](https://pypi.org/project/PyYAML/) has no wheels for it (#28).
 - Font Awesome Free 7.3.1 icons: write `<i class="fa-brands fa-github"></i>` in the `.md` (#35).
 - Font Awesome icons in front of the main section titles (experiences, education,
-  personal projects, languages), centred on the timeline.
+  personal projects, languages), centred on the timeline (#38).
 - A location icon before each entry's place; pick another one with `--location-icon`
-  in `theme.css`.
+  in `theme.css` (#38).
 
 ### Changed
 - Links are coloured, so they read as clickable in the PDF (#37).
@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and education timeline (#37).
 - The date column is back to 12mm, which leaves more room for the text: write
   short dates (`2021-09`), or widen `--date-width` in `theme.css` for "Sept. 2021".
-  The gap between the dates and the text is wider (10mm).
+  The gap between the dates and the text is wider (10mm) (#38).
 
 ### Fixed
 - A long skills list no longer pushes the main column to page 2: new resumes
