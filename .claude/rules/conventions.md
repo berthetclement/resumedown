@@ -85,7 +85,7 @@ Paris, France
 - `wrap_entries()` (`render/entries.py`) opens `<div class="entry">` at every `###`
   inside a `::: section`. Closes at the next `###` or at the container end.
 - Level is absolute (`h3`). Relative heuristics broke on titled sections.
-- No `###`, no entry (`contact`, `skills`). Correct, not a gap.
+- No `###`, no entry (`contact`, `skills`, `disclaimer`). Correct, not a gap.
 - `main`'s `###` (job headline) makes an entry too. Intended: mirrors pagedown's
   `--section-divs`; `break-inside: avoid` keeps the headline with its paragraph.
 - Why a box: `break-inside: avoid` needs an element; metadata selectors must count
@@ -99,7 +99,7 @@ Paris, France
 
 | | `BriefEntry` | `TitledEntry` | `Entry` |
 |---|---|---|---|
-| sections | `contact`, `skills` | `languages` | `experiences`, `education`, `personal_projects` |
+| sections | `contact`, `skills`, `disclaimer` | `languages` | `experiences`, `education`, `personal_projects` |
 | emits `###` | no | yes | yes |
 | emits `####` | no | no | yes |
 | `.entry` box | no | yes | yes |
@@ -205,5 +205,14 @@ Paris, France
   indent in a narrow column. Users add them back in `theme.css`.
 - End date above start date in the gutter: entries run most-recent-first. The model
   keeps start then end; the CSS places them.
+- Disclaimer (`#disclaimer`): bottom of the sidebar, on the last page.
+  - Last field of `Resume`, so last in the DOM, so on the last page.
+  - `position: absolute; bottom: 0; right: 0`, against `.pagedjs_page_content`; same
+    width and paddings as `#contact` / `#skills`.
+  - No `Field(title=...)`, so no `##` (as `main`).
+  - Absolute reserves no space: it can cover a sidebar that reaches the page bottom.
+  - No flag to turn it off: the user deletes its whole block from the `.md`.
+  - The date is written once by `init_resume` ("Created on"). It goes stale after
+    later edits: accepted for now.
 - Photo: very first block of `#contact`, above the `##` (the writer emits it first).
   Placeholder `photo.svg` shipped in `resumedown_files/`, sized 35mm in `resume.css`.

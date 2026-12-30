@@ -105,6 +105,7 @@ def test_sidebar_sections_come_before_main(default_markdown_resume_content: str)
         "{#education .fa-graduation-cap}",
         "{#personal_projects .fa-laptop-code}",
         "{#languages .fa-globe}",
+        "{#disclaimer}",
     ]
 
 
@@ -138,6 +139,13 @@ def test_main_has_no_section_title(default_markdown_resume_content: str) -> None
     assert not [line for line in _section_lines(default_markdown_resume_content, "main") if line.startswith("## ")]
 
 
+def test_disclaimer_has_no_section_title(default_markdown_resume_content: str) -> None:
+    # As main's section,  no Field title is provided
+    assert not [
+        line for line in _section_lines(default_markdown_resume_content, "disclaimer") if line.startswith("## ")
+    ]
+
+
 # test json_extra_field drive well levels contructions by Pydantic
 # One assertion per class that declares a hint, not per section
 def test_heading_hint_drives_the_level(default_resume: Resume, default_markdown_resume_content: str) -> None:
@@ -161,7 +169,8 @@ def test_brief_entry_sections_emit_no_entry_heading(default_markdown_resume_cont
     """Add a `MarkdownH3` field to `BriefEntry` and contact/skills become entries,
     styled by position like a job. See .claude/rules/conventions.md "Entry models".
     """
-    for section_name in ("contact", "skills"):
+    brief_entry_names = ("contact", "skills", "disclaimer")
+    for section_name in brief_entry_names:
         section = _section_lines(default_markdown_resume_content, section_name)
         assert not [line for line in section if line.startswith("### ")], section
 

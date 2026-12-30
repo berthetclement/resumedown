@@ -2,6 +2,7 @@ from resumedown.models.resume_model import BriefEntry, Entry, Main, Resume, Titl
 from resumedown.template.constants import (
     CONTACT_DESCRIPTION,
     DESCRIPTION_MAIN_VALUE,
+    DISCLAIMER,
     EDUCATION,
     EXPERIENCES,
     LANGUAGES,
@@ -19,4 +20,5 @@ DEFAULT_RESUME = Resume(
     education=[Entry.model_validate(row) for row in EDUCATION],
     personal_projects=[Entry.model_validate(row) for row in PERSONAL_PROJECTS],
     languages=[TitledEntry.model_validate(row) for row in LANGUAGES],
+    disclaimer=BriefEntry(description=DISCLAIMER),
 )

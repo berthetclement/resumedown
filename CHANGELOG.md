@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   personal projects, languages), centred on the timeline (#38).
 - A location icon before each entry's place; pick another one with `--location-icon`
   in `theme.css` (#38).
+- New resumes end with a disclaimer at the bottom of the last page's sidebar: a
+  "Built with resumedown" link and the creation date. Delete its block from the `.md`
+  to remove it (#39).
 
 ### Changed
 - Links are coloured, so they read as clickable in the PDF (#37).

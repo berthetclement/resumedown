@@ -72,6 +72,10 @@ Address the line by position instead, guarded by the `<h4>` so prose never match
 Absolutely positioned content reserves no space, so paged.js lays it out on top of
 itself. Content goes in the per-entry grid; only `::before` / `::after` (the rule and
 the dot) are absolute, because a pseudo-element never has to reserve space.
+One exception: `#disclaimer`, pinned to the bottom of the last page. Nothing flows
+after it, so there is no space to reserve; its placement is pinned by a geometry test
+(`tests/render/test_render_pdf.py`). Its risk is covering a sidebar that reaches the
+page bottom.
 
 **Backgrounds need `print_background=True`.**
 The band is painted on `.pagedjs_page`. Playwright drops element backgrounds from the
