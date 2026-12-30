@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from resumedown.conventions import ASSETS_FOLDER_NAME, PATH_FILE_YAML_CSS, PATH_PHOTO, join_blocks
 
 # Constants for the resume builder template
@@ -151,6 +153,13 @@ LANGUAGES = [
         "description": "Reading, Writing, Speaking",
     },
 ]
+
+# Disclaimer part
+DATE_DATETIME_TODAY = datetime.today().strftime("%Y-%m-%d")
+LIB_NAME = "resumedown"
+GITHUB_OWNER = "https://github.com/berthetclement"
+LINK_RESUMEDOWN_GITHUB = f"{GITHUB_OWNER}/{LIB_NAME}"
+DISCLAIMER = [f"Built with [**{LIB_NAME}**]({LINK_RESUMEDOWN_GITHUB})", f"Created on: {DATE_DATETIME_TODAY}"]
 
 # yaml front matter template
 YAML_FRONT_MATTER = f"""---

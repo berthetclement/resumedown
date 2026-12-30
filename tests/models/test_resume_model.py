@@ -12,7 +12,10 @@ from resumedown.models.resume_model import BriefEntry, Entry, Main, Resume, Titl
         (BriefEntry, ["description"]),
         (TitledEntry, ["title", "description"]),
         (Entry, ["title", "subtitle", "location", "start_date", "end_date", "description"]),
-        (Resume, ["contact", "skills", "main", "experiences", "education", "personal_projects", "languages"]),
+        (
+            Resume,
+            ["contact", "skills", "main", "experiences", "education", "personal_projects", "languages", "disclaimer"],
+        ),
     ],
 )
 def test_model_fields_are_declared_in_contract_order(model: type[BaseModel], expected: list[str]) -> None:
@@ -56,6 +59,7 @@ def test_resume_section_titles() -> None:
         "education": "Education",
         "personal_projects": "Personal Projects",
         "languages": "Languages",
+        "disclaimer": None,
     }
     # test
     model_dict_title = {field: info.title for field, info in Resume.model_fields.items()}
@@ -72,6 +76,7 @@ def test_resume_section_json_extra() -> None:
         "education": {"font_awesome": "fa-graduation-cap"},
         "personal_projects": {"font_awesome": "fa-laptop-code"},
         "languages": {"font_awesome": "fa-globe"},
+        "disclaimer": None,
     }
     # test
     model_dict_extra = {field: info.json_schema_extra for field, info in Resume.model_fields.items()}

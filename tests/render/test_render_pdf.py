@@ -104,7 +104,7 @@ def test_sidebar_starts_level_with_main_on_page_one(tmp_path: Path, paged_page: 
 
 @pytest.mark.pdf
 def test_fontawesome_icons_render_correctly(tmp_path: Path, paged_page: Callable[[Path], "Page"]) -> None:
-    """Test that Font Awesome icons are loads correcly by Chromium"""
+    """Test that Font Awesome icons are loads correctly by Chromium"""
     from resumedown.render.renderer import render_resume
 
     # given
@@ -151,3 +151,36 @@ def test_fontawesome_fa_icons_survive_to_pagedjs_transform(
         ]"""
     )
     assert icons == [fa_suitcase_code, fa_location_code]
+
+
+@pytest.mark.pdf
+def test_disclaimer_is_in_bottom_of_aside_page_one(tmp_path: Path, paged_page: Callable[[Path], "Page"]) -> None:
+    """Test that "disclaimer" section is correctly pagined by Chromium (only with one page).
+    Compare pixel coordinates (coordinates for x or y dont start at 0 cause they are dimensions of content page).
+    """
+    from resumedown.render.renderer import render_resume
+
+    # given
+    md_path = init_resume(path=tmp_path / "test_disclaimer")
+    disclaimer_section_content = "{#disclaimer}\n\n::: section\n\n- Built with [**resumedown**](https://github.com/berthetclement/resumedown)\n\n:::"
+    md_path.write_text(
+        f"# Resume\n\nSome text.\n\n# Other header\n\n Some text.\n\n{disclaimer_section_content}", encoding="utf-8"
+    )
+    html_path = render_resume(md_path)
+
+    # when
+    page = paged_page(html_path)
+
+    # then
+    assert page.locator(".pagedjs_page").count() == 1
+    disclaimer = page.locator('[data-id="disclaimer"]').first.bounding_box()
+    all_page = page.locator(".pagedjs_page_content").first.bounding_box()
+    assert disclaimer is not None
+    assert all_page is not None
+
+    # "disclaimer" is on bottom of the page
+    assert disclaimer["y"] > all_page["y"]
+    assert disclaimer["y"] == pytest.approx(all_page["height"] + all_page["y"] - disclaimer["height"], abs=1)
+
+    # "disclaimer" is at right of the page, in the sidebar
+    assert disclaimer["x"] == pytest.approx(all_page["width"] + all_page["x"] - disclaimer["width"], abs=1)

@@ -67,6 +67,7 @@ class Entry(BaseModel):
 # `main`. paged.js breaks the document at one point, in DOM order, so a sidebar
 # that overflows page 1 drags everything after it, `main` column included, to page 2.
 # font awesome icons are included in the title of a section
+# disclaimer last: last in DOM order, so it lands on the last page (absolute in resume.css)
 class Resume(BaseModel):
     contact: BriefEntry = Field(title=CONTACT_SECTION_TITLE)
     skills: BriefEntry = Field(title=SKILLS_SECTION_TITLE)
@@ -83,3 +84,4 @@ class Resume(BaseModel):
     languages: list[TitledEntry] = Field(
         title=LANGUAGES_SECTION_TITLE, json_schema_extra={FONT_AWESOME_FIELD: FA_ICON_GLOBE}
     )
+    disclaimer: BriefEntry

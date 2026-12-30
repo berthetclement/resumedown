@@ -149,6 +149,22 @@ img { max-width: 100%; }
   width: 35mm;
 }
 
+/* The disclaimer must be at the end of the sidebar (bottom of last page)
+This section has own properties but with same width and padding as the sidebar sections */
+
+#disclaimer{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: var(--sidebar-band);
+  padding-left: var(--sidebar-padding);
+  padding-right: var(--sidebar-padding-right);
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1.1;
+  color: #777;
+}
+
 /* --------------------------------------------------------------------------
    Section titles. Shifted right to line up with the entry text column, which
    leaves the rule and the dates at the section's own left edge. pagedown does
@@ -378,14 +394,16 @@ img { max-width: 100%; }
    -------------------------------------------------------------------------- */
 
 #contact ul,
-#skills ul {
+#skills ul,
+#disclaimer ul {
   margin: 2mm 0 0 0;
   padding-left: 0;
   list-style: none;
 }
 
 #contact li,
-#skills li {
+#skills li,
+#disclaimer li {
   margin-bottom: 2mm;
   line-height: 1.4;
   /* an email or a URL is one unbreakable token: without this it overflows the

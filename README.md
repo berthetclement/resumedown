@@ -134,9 +134,12 @@ The right column holds `#contact` and `#skills`, and they come first in the file
 them, and the main column starts on page 2. There is no automatic fix for a sidebar
 taller than one page. To save lines:
 
-- put several skills on one line, under a bold group title (`**Tools**: Git, Docker`);
-- write the skills as a list (`- item` lines), with no blank line between them;
+- put several skills on one line, under a bold group title (`**Tools**: Git, Docker`).
+- write the skills as a list (`- item` lines), with no blank line between them.
 - shrink the photo, or remove its line (`![](resumedown_files/photo.svg)`).
+- remove the disclaimer, or shorten it: it sits at the bottom of the last page's
+  sidebar, so on a one-page resume it can cover the end of your contact and skills
+  (delete its whole `{#disclaimer}` block).
 
 Replace `photo.svg` with your own image, or point the line at another file.
 

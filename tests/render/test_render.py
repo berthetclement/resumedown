@@ -9,6 +9,8 @@ from resumedown.render.renderer import render_resume
 from resumedown.template.constants import (
     GITHUB,
     GITHUB_TEXT_LINK,
+    LIB_NAME,
+    LINK_RESUMEDOWN_GITHUB,
     PERSONAL_WEBSITE,
     TWITTER,
     TWITTER_TEXT_LINK,
@@ -178,7 +180,7 @@ def test_init_then_render_produces_a_self_contained_page(tmp_path: Path) -> None
         assert (output_path.parent / ref).is_file(), ref
 
 
-def test_init_then_render_turns_contact_lines_into_links(tmp_path: Path) -> None:
+def test_init_then_render_turns_link_lines_into_links(tmp_path: Path) -> None:
     # given
     test_path = tmp_path / "my-resume"
     md_path = init_resume(path=test_path)
@@ -191,6 +193,7 @@ def test_init_then_render_turns_contact_lines_into_links(tmp_path: Path) -> None
     assert f'<a href="{GITHUB}">{GITHUB_TEXT_LINK}</a>' in html
     assert f'<a href="{TWITTER}">{TWITTER_TEXT_LINK}</a>' in html
     assert f'<a href="{PERSONAL_WEBSITE}">{PERSONAL_WEBSITE}</a>' in html
+    assert f'<a href="{LINK_RESUMEDOWN_GITHUB}"><strong>{LIB_NAME}</strong></a>' in html
 
 
 def test_init_then_render_add_icons_in_sections(tmp_path: Path) -> None:
